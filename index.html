@@ -1,1 +1,205 @@
+/*
+ * ESP32-S3 Wi-Fi RSSI Motion Sensing Node (Prototype)
+ * Board : ESP32-S3 Dev Module
+ * Libs  : WiFi (built-in). Optional OLED: Adafruit SSD1306 + Adafruit GFX
+ *         (set USE_OLED to 0 to drop them)
+ */
 
+#include <WiFi.h>
+#include <math.h>
+
+// ======================= User configuration ===============================
+#define USE_OLED          1
+#define PLOTTER_FRIENDLY  0      // 1: numeric-only CSV (state as 0/1)
+
+const char*    TARGET_SSID   = "YOUR_TARGET_SSID";  // placeholder
+
+constexpr uint8_t  N            = 10;     // sliding window length
+constexpr bool     ADAPTIVE     = true;   // true: calibrate threshold at boot
+constexpr float    FIXED_THR    = 2.0f;   // used when ADAPTIVE=false
+constexpr float    MIN_THR      = 1.0f;   // floor for adaptive threshold
+constexpr float    K_SIGMA      = 3.0f;   // thr = mean(std) + K*sigma(std)
+constexpr uint16_t CAL_SAMPLES  = 60;     // calibration points (~6 s)
+constexpr uint32_t PRINT_MS     = 100;    // output / decision period
+constexpr uint32_t HOLD_MS      = 500;    // keep MOTION briefly (anti-flicker)
+constexpr uint32_t SCAN_MS_CH   = 60;     // dwell time on target channel
+
+// OLED (default ESP32-S3 DevKit I2C pins)
+constexpr int     OLED_SDA  = 8;
+constexpr int     OLED_SCL  = 9;
+constexpr uint8_t OLED_ADDR = 0x3C;
+// ==========================================================================
+
+#if USE_OLED
+  #include <Wire.h>
+  #include <Adafruit_GFX.h>
+  #include <Adafruit_SSD1306.h>
+  Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+  bool oledOk = false;
+#endif
+
+// ---------------- State ----------------
+uint8_t g_channel = 0;
+float   win[N];
+uint8_t wIdx = 0, wCnt = 0;
+int     lastRssi = -100;
+float   threshold = FIXED_THR;
+
+bool     calibrating = ADAPTIVE;
+uint16_t calCount = 0;
+float    calSum = 0, calSumSq = 0;
+
+uint32_t lastPrint = 0, lastMotion = 0;
+bool     motion = false;
+
+int8_t  hist[128];
+uint8_t hCnt = 0;
+
+// ---------------- DSP helpers ----------------
+void pushSample(float v) {
+  win[wIdx] = v;
+  wIdx = (wIdx + 1) % N;
+  if (wCnt < N) wCnt++;
+}
+
+// Population std-dev, two-pass (numerically stable)
+float windowStd() {
+  if (wCnt < 3) return 0.0f;
+  float mean = 0;
+  for (uint8_t i = 0; i < wCnt; i++) mean += win[i];
+  mean /= wCnt;
+  float acc = 0;
+  for (uint8_t i = 0; i < wCnt; i++) { float d = win[i] - mean; acc += d * d; }
+  return sqrtf(acc / wCnt);
+}
+
+// ---------------- Scanning ----------------
+// One full scan at boot to learn the target's channel, then scan only that
+// channel (~60 ms) to reach ~10 Hz sampling.
+void findTargetChannel() {
+  while (g_channel == 0) {
+    Serial.printf("Searching for \"%s\"...\n", TARGET_SSID);
+    int n = WiFi.scanNetworks();
+    int best = -127;
+    for (int i = 0; i < n; i++)
+      if (WiFi.SSID(i) == TARGET_SSID && WiFi.RSSI(i) > best) {
+        best = WiFi.RSSI(i);
+        g_channel = WiFi.channel(i);
+      }
+    WiFi.scanDelete();
+    if (!g_channel) delay(1000);
+  }
+  Serial.printf("Found on channel %u\n", g_channel);
+}
+
+void startScan() {  // async, single channel, active probe
+  WiFi.scanNetworks(true, false, false, SCAN_MS_CH, g_channel);
+}
+
+// Non-blocking poll. Returns true and sets rssi when a new sample is ready.
+bool pollScan(int &rssi) {
+  int n = WiFi.scanComplete();
+  if (n == WIFI_SCAN_RUNNING) return false;
+  bool got = false;
+  if (n >= 0) {
+    int best = -127;
+    for (int i = 0; i < n; i++)
+      if (WiFi.SSID(i) == TARGET_SSID && WiFi.RSSI(i) > best) best = WiFi.RSSI(i);
+    if (best > -127) { rssi = best; got = true; }
+  }
+  WiFi.scanDelete();
+  startScan();
+  return got;
+}
+
+// ---------------- OLED ----------------
+#if USE_OLED
+void drawOled(float sd) {
+  if (!oledOk) return;
+  oled.clearDisplay();
+  oled.setTextColor(SSD1306_WHITE);
+  oled.setTextSize(2);
+  oled.setCursor(0, 0);
+  oled.print(calibrating ? "CALIB" : (motion ? "MOTION" : "IDLE"));
+  oled.setTextSize(1);
+  oled.setCursor(0, 18);
+  oled.printf("R:%d SD:%.2f T:%.2f", lastRssi, sd, threshold);
+
+  // Auto-scaled RSSI trace (y = 28..63)
+  int lo = 0, hi = -127;
+  for (uint8_t i = 0; i < hCnt; i++) {
+    if (hist[i] < lo) lo = hist[i];
+    if (hist[i] > hi) hi = hist[i];
+  }
+  if (hi - lo < 6) { lo = (lo + hi) / 2 - 3; hi = lo + 6; }
+  auto yOf = [&](int v) { return 63 - (int)((v - lo) * 35L / (hi - lo)); };
+  for (uint8_t i = 1; i < hCnt; i++)
+    oled.drawLine(i - 1, yOf(hist[i - 1]), i, yOf(hist[i]), SSD1306_WHITE);
+  oled.display();
+}
+#endif
+
+// ---------------- Arduino ----------------
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+#if USE_OLED
+  Wire.begin(OLED_SDA, OLED_SCL);
+  oledOk = oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR);
+#endif
+
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();          // listen only; no association needed
+  findTargetChannel();
+  startScan();
+
+  Serial.println(ADAPTIVE ? "# Calibrating: keep the area still..." : "# Fixed threshold mode");
+  Serial.println("rssi,std,thr,state");
+}
+
+void loop() {
+  uint32_t now = millis();
+
+  // 1) New RSSI sample whenever the async scan finishes
+  int r;
+  if (pollScan(r)) { lastRssi = r; pushSample((float)r); }
+
+  // 2) Fixed-rate decision + output tick
+  if (now - lastPrint < PRINT_MS) return;
+  lastPrint += PRINT_MS;
+
+  float sd = windowStd();
+
+  // Adaptive threshold: learn the idle noise floor of the std-dev
+  if (calibrating && wCnt == N) {
+    calSum += sd; calSumSq += sd * sd;
+    if (++calCount >= CAL_SAMPLES) {
+      float m  = calSum / calCount;
+      float sg = sqrtf(fmaxf(calSumSq / calCount - m * m, 0.0f));
+      threshold = fmaxf(MIN_THR, m + K_SIGMA * sg);
+      calibrating = false;
+      Serial.printf("# Calibrated threshold = %.2f\n", threshold);
+    }
+  }
+
+  // Decision with short hold time
+  if (!calibrating && sd > threshold) lastMotion = now;
+  motion = lastMotion && (now - lastMotion < HOLD_MS);
+
+  const char* state = calibrating ? "CALIB" : (motion ? "MOTION" : "IDLE");
+
+  // RSSI history for the graph
+  if (hCnt < 128) hist[hCnt++] = lastRssi;
+  else { memmove(hist, hist + 1, 127); hist[127] = lastRssi; }
+
+#if PLOTTER_FRIENDLY
+  Serial.printf("%d,%.2f,%.2f,%d\n", lastRssi, sd, threshold, motion ? 1 : 0);
+#else
+  Serial.printf("%d,%.2f,%.2f,%s\n", lastRssi, sd, threshold, state);
+#endif
+
+#if USE_OLED
+  drawOled(sd);
+#endif
+}
