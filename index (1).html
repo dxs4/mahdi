@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أكاديمية الكهرباء | Electro Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--mute:#8b949e;--acc:#f5b301;--acc2:#2f81f7;--ok:#3fb950;--bad:#f85149;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--mute:#59636e;--acc:#b07d00;--acc2:#0969da;--ok:#1a7f37;--bad:#cf222e;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--mute:#59636e;--acc:#b07d00;--acc2:#0969da;--ok:#1a7f37;--bad:#cf222e;color-scheme:light}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{font-variant-numeric:lining-nums tabular-nums;margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.8}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 16px;overflow-x:auto}
+.logo{font-weight:800;color:var(--acc);white-space:nowrap;font-size:18px}
+nav{display:flex;gap:6px}
+nav a{color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:8px;white-space:nowrap;font-size:14px}
+nav a.on,nav a:hover{background:var(--card);color:var(--ink)}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:.2em 0}h2{font-size:20px;margin:1.4em 0 .4em}p{margin:.5em 0}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.big{font-size:28px;font-weight:800;color:var(--acc)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.course{text-decoration:none;color:inherit;display:block;transition:border-color .2s}
+.course:hover{border-color:var(--acc)}
+.tag{font-size:12px;color:var(--acc2);font-weight:600}
+.done{color:var(--ok);font-size:13px}
+.formula{direction:ltr;text-align:center;font-size:20px;font-weight:600;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px;margin:10px 0;color:var(--acc)}
+.en{direction:ltr;unicode-bidi:embed;color:var(--acc2);font-weight:600}
+svg.ckt{width:100%;max-width:420px;display:block;margin:10px auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+svg .w{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .t{fill:var(--ink);font:600 13px Cairo,Tahoma,sans-serif;text-anchor:middle}
+svg .a{fill:var(--acc);font:700 13px Cairo,sans-serif;text-anchor:middle}
+svg .b{fill:var(--card);stroke:var(--acc2);stroke-width:2}
+svg .d{fill:var(--ink)}
+.calc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;direction:ltr}
+.calc label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;width:110px;font:inherit}
+.res{font-weight:800;color:var(--ok);direction:ltr;margin-top:8px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.bad{border-color:var(--bad);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.back{color:var(--acc2);text-decoration:none;font-size:14px}
+body{background:radial-gradient(900px 420px at 90% -10%,rgba(245,179,1,.13),transparent),radial-gradient(700px 420px at 0% 0%,rgba(47,129,247,.13),transparent),var(--bg);background-attachment:fixed}
+header{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{background:linear-gradient(90deg,#f5b301,#ff7a18);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:20px}
+nav a{border:1px solid transparent;transition:all .2s}
+nav a:hover{border-color:var(--line);transform:translateY(-1px)}
+nav a.on{background:linear-gradient(135deg,#f5b301,#ff8a1f);color:#1a1200;font-weight:700;box-shadow:0 4px 14px rgba(245,179,1,.35)}
+#app>*{animation:fi .4s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.course{transition:transform .25s,box-shadow .25s,border-color .25s}
+.course:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(245,179,1,.16)}
+.course>div:first-child{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,rgba(245,179,1,.22),rgba(47,129,247,.22));margin-bottom:8px}
+.hero{border-radius:22px;padding:28px 22px;margin:6px 0 10px;background:linear-gradient(135deg,rgba(245,179,1,.17),rgba(47,129,247,.17));border:1px solid var(--line)}
+.hero h1{font-size:30px;margin:6px 0}
+.opt{border-radius:12px;transition:all .2s}
+.opt:hover{border-color:var(--acc);transform:translateY(-1px)}
+#nx{background:linear-gradient(135deg,#f5b301,#ff8a1f);color:#1a1200;font-weight:700;border:0;text-align:center;box-shadow:0 4px 14px rgba(245,179,1,.3)}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:6px 16px;border-radius:999px;transition:all .2s}
+.back:hover{border-color:var(--acc2);transform:translateX(3px)}
+input,select{border-radius:10px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(245,179,1,.22)}
+.res{background:rgba(63,185,80,.1);padding:8px 14px;border-radius:10px;display:inline-block}
+.formula{border-radius:12px;background:linear-gradient(135deg,rgba(245,179,1,.1),transparent)}
+summary{cursor:pointer;list-style:none}
+summary::before{content:"▸ ";color:var(--acc)}
+details[open]{border-color:var(--acc)}
+details[open] summary::before{content:"▾ "}
+.ft{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ft b{color:var(--acc)}
+.btn{background:linear-gradient(135deg,#f5b301,#ff8a1f);color:#1a1200;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 14px rgba(245,179,1,.3)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{width:auto;padding:5px 14px;font-size:13px;text-decoration:none;display:inline-block}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-y:auto}
+#gate[hidden],#uc[hidden],#gn[hidden]{display:none}
+.gbox{width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px}
+.gbox input{width:100%}
+.gtabs{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:12px}
+.gtabs a{flex:1;text-align:center;padding:7px;border-radius:9px;cursor:pointer;color:var(--mute);font-size:14px}
+.gtabs a.on{background:var(--card);color:var(--ink);font-weight:700}
+#uc{display:flex;gap:8px;align-items:center;white-space:nowrap;margin-inline-start:auto}
+.btn.tg{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:auto;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}</style>
+</head>
+<body>
+<header><span class="logo">⚡ Electro Academy</span><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer class="ft">© 2026 <b>مهدي</b> — جميع الحقوق محفوظة<br>Designed and developed by <b>Mahdi</b></footer>
+<script>
+/* ===== إعدادات Firebase: ألصق بياناتك هنا (انظر FIREBASE-SETUP.md) ===== */
+window.EA={bot:"YOUR_BOT_USERNAME",admin:"PUT-YOUR-GOOGLE-EMAIL@gmail.com",config:{apiKey:"PASTE_API_KEY",authDomain:"PASTE_AUTH_DOMAIN",projectId:"PASTE_PROJECT_ID",appId:"PASTE_APP_ID"}};
+</script>
+<script>
+var L=[
+{id:'basics',ic:'🔋',t:'أساسيات الكهرباء',lv:'Level 1',d:'Voltage و Current و Resistance وقانون Ohm.',
+ q:{q:'إذا كان V = 12 V و R = 4 Ω، شكد يكون الـ Current؟',o:['3 A','48 A','8 A'],a:0},
+ h:function(){return '<p>الكهرباء هي حركة الـ <span class="en">Electrons</span> داخل موصل. نفهمها بثلاث كميات أساسية:</p>'+
+ '<table><tr><th>الكمية</th><th>الرمز</th><th>الوحدة</th><th>المعنى</th></tr>'+
+ '<tr><td class="en">Voltage</td><td class="en">V</td><td class="en">Volt (V)</td><td>الدفع اللي يحرك الـ Electrons</td></tr>'+
+ '<tr><td class="en">Current</td><td class="en">I</td><td class="en">Ampere (A)</td><td>كمية الشحنة المارة بالثانية</td></tr>'+
+ '<tr><td class="en">Resistance</td><td class="en">R</td><td class="en">Ohm (Ω)</td><td>مقاومة المادة لمرور التيار</td></tr></table>'+
+ '<h2>أبسط دائرة كهربائية</h2><p>بطارية (<span class="en">Battery</span>) + مفتاح (<span class="en">Switch</span>) + مصباح (<span class="en">Lamp</span>). التيار يمر فقط إذا الدائرة مغلقة (<span class="en">Closed Circuit</span>).</p>'+svgSimple+
+ '<h2>قانون Ohm</h2><div class="formula">V = I × R</div><p>إذا زاد الـ <span class="en">Voltage</span> يزيد الـ <span class="en">Current</span>، وإذا زادت الـ <span class="en">Resistance</span> يقل الـ <span class="en">Current</span>.</p>'+
+ '<div class="card"><b>🧮 حاسبة Ohm</b><div class="calc"><label>V (Volt)<input id="v1" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="12"></label><label>R (Ω)<input id="r1" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="4"></label></div><div class="res" id="o1"></div></div>';},
+ init:function(){bind(['v1','r1'],function(){var v=+g('v1'),r=+g('r1');s('o1',r>0?'I = V / R = '+f(v/r)+' A':'R must be > 0');});}},
+{id:'circuits',ic:'🔌',t:'دوائر Series و Parallel',lv:'Level 1',d:'الفرق بين التوالي والتوازي وحساب الـ Equivalent Resistance.',
+ q:{q:'مقاومتان 10 Ω و 10 Ω على التوازي، المقاومة المكافئة تساوي:',o:['20 Ω','5 Ω','10 Ω'],a:1},
+ h:function(){return '<h2>توصيل Series (توالي)</h2><p>نفس الـ <span class="en">Current</span> يمر بكل العناصر، والـ <span class="en">Voltage</span> يتوزع بينها.</p>'+svgSeries+'<div class="formula">R<sub>eq</sub> = R₁ + R₂</div>'+
+ '<h2>توصيل Parallel (توازي)</h2><p>نفس الـ <span class="en">Voltage</span> على كل فرع، والـ <span class="en">Current</span> يتوزع بين الفروع.</p>'+svgPar+'<div class="formula">1/R<sub>eq</sub> = 1/R₁ + 1/R₂</div>'+
+ '<p>💡 بالبيوت، الأجهزة موصلة <span class="en">Parallel</span> حتى إذا انطفأ جهاز يبقى الباقي شغال.</p>'+
+ '<div class="card"><b>🧮 حاسبة المقاومة المكافئة</b><div class="calc"><label>R₁ (Ω)<input id="r2" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="10"></label><label>R₂ (Ω)<input id="r3" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="20"></label></div><div class="res" id="o2"></div></div>';},
+ init:function(){bind(['r2','r3'],function(){var a=+g('r2'),b=+g('r3');s('o2','Series: '+f(a+b)+' Ω   |   Parallel: '+(a+b>0?f(a*b/(a+b)):'0')+' Ω');});}},
+{id:'power',ic:'💡',t:'القدرة والطاقة',lv:'Level 1',d:'Power و Energy وحساب استهلاك الكهرباء.',
+ q:{q:'جهاز 1000 W يشتغل ساعتين، الـ Energy المستهلكة:',o:['2 kWh','500 kWh','1 kWh'],a:0},
+ h:function(){return '<p>الـ <span class="en">Power</span> هي سرعة استهلاك الطاقة، ووحدتها <span class="en">Watt (W)</span>.</p><div class="formula">P = V × I = I² × R</div><div class="formula">E = P × t &nbsp; (kWh)</div>'+
+ '<p>مثال: سخان <span class="en">2000 W</span> يشتغل ساعة = <span class="en">2 kWh</span>. فاتورة الكهرباء تُحسب بالـ <span class="en">kWh</span>.</p>'+
+ '<div class="card"><b>🧮 حاسبة Power</b><div class="calc"><label>V (Volt)<input id="v4" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="220"></label><label>I (A)<input id="i4" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="5"></label><label>t (hours)<input id="t4" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="3"></label></div><div class="res" id="o4"></div></div>';},
+ init:function(){bind(['v4','i4','t4'],function(){var p=g('v4')*g('i4');s('o4','P = '+f(p)+' W   |   E = '+f(p*g('t4')/1000)+' kWh');});}},
+{id:'smart',ic:'🏠',t:'الأنظمة الذكية',lv:'Level 2',d:'Sensor و Microcontroller و Relay وكيف يشتغل البيت الذكي.',
+ q:{q:'أي عنصر يشتغل كمفتاح كهربائي يتحكم بحمل كبير؟',o:['Sensor','Relay','Resistor'],a:1},
+ h:function(){return '<p>النظام الذكي (<span class="en">Smart System</span>) يقرأ البيئة، يقرر، ثم ينفذ:</p>'+svgSmart+
+ '<table><tr><th>العنصر</th><th>وظيفته</th></tr><tr><td class="en">Sensor</td><td>يقيس (حرارة، ضوء، حركة)</td></tr><tr><td class="en">Microcontroller</td><td>العقل: يقرأ ويقرر (مثل Arduino)</td></tr><tr><td class="en">Relay</td><td>مفتاح كهربائي يتحكم بالأحمال الكبيرة</td></tr><tr><td class="en">Actuator / Load</td><td>ينفذ: مروحة، مصباح، محرك</td></tr></table>'+
+ '<h2>مثال: LED مع مقاومة</h2><p>الـ <span class="en">LED</span> يحتاج <span class="en">Resistor</span> لتحديد الـ <span class="en">Current</span> وإلا يحترق.</p>'+svgLed+'<div class="formula">R = (V<sub>s</sub> − V<sub>LED</sub>) / I</div><p>مثلاً: (5 − 2) / 0.02 = <span class="en">150 Ω</span>.</p>';},
+ init:function(){}}
+];
+var svgSimple='<svg class="ckt" viewBox="0 0 320 180"><path class="w" d="M40 40V84M40 96V140H280V110M280 70V40H150M110 40H40M110 40L145 22"/><path class="w" d="M26 84H54"/><path class="w" d="M33 96H47"/><circle class="w" cx="280" cy="90" r="20"/><path class="w" d="M266 76L294 104M294 76L266 104"/><circle class="d" cx="110" cy="40" r="3"/><circle class="d" cx="150" cy="40" r="3"/><text class="a" x="62" y="80">+</text><text class="t" x="85" y="100">Battery</text><text class="t" x="130" y="14">Switch</text><text class="t" x="228" y="94">Lamp</text><text class="a" x="160" y="125">I →</text></svg>';
+function rz(x,y){return '<path class="w" d="M'+x+' '+y+'h8l6 -9l8 18l8 -18l8 18l8 -9h4"/>'}
+var svgSeries='<svg class="ckt" viewBox="0 0 320 180"><path class="w" d="M40 40V84M40 96V140H280V40H250M200 40H140M90 40H40"/><path class="w" d="M26 84H54M33 96H47"/>'+rz(90,40).replace('h8','h4')+rz(200,40)+'<path class="w" d="M140 40H200"/><text class="t" x="115" y="22">R₁</text><text class="t" x="225" y="22">R₂</text><text class="t" x="80" y="100">V</text><text class="a" x="160" y="165">Same I</text></svg>';
+var svgPar='<svg class="ckt" viewBox="0 0 320 190"><path class="w" d="M40 30V84M40 96V160H280M40 30H280"/><path class="w" d="M26 84H54M33 96H47"/>'+
+ [130,220].map(function(x){return '<g><path class="w" d="M'+x+' 30V70M'+x+' 120V160"/><g transform="translate('+x+' 70) rotate(90)"><path class="w" d="M0 0h6l5 -9l8 18l8 -18l8 18l8 -9h-0"/><path class="w" d="M0 0h8l6 -9l8 18l8 -18l8 18l8 -9h4" style="display:none"/></g><circle class="d" cx="'+x+'" cy="30" r="3"/><circle class="d" cx="'+x+'" cy="160" r="3"/></g>'}).join('')+
+ '<text class="t" x="150" y="100">R₁</text><text class="t" x="240" y="100">R₂</text><text class="a" x="85" y="100">V</text><text class="a" x="280" y="100" style="text-anchor:end">Same V</text></svg>';
+function bx(x,w,l){return '<rect class="b" x="'+x+'" y="40" width="'+w+'" height="50" rx="8"/><text class="t" x="'+(x+w/2)+'" y="70">'+l+'</text>'}
+var svgSmart='<svg class="ckt" viewBox="0 0 420 150"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="d"/></marker></defs>'+bx(10,80,'Sensor')+bx(120,100,'Microcontroller')+bx(250,60,'Relay')+bx(340,70,'Load')+
+ '<path class="w" d="M90 65H118M220 65H248M310 65H338" marker-end="url(#ar)"/><text class="a" x="50" y="110">Input</text><text class="a" x="170" y="110">Logic</text><text class="a" x="280" y="110">Switch</text><text class="a" x="375" y="110">Output</text></svg>';
+var svgLed='<svg class="ckt" viewBox="0 0 320 180"><path class="w" d="M40 40V84M40 96V140H280V110M280 40H200M150 40H40M280 40V70"/><path class="w" d="M26 84H54M33 96H47"/>'+rz(150,40)+'<path class="w" d="M265 70H295L280 95zM265 95H295M296 62l8 -8M304 70l8 -8"/><path class="w" d="M280 95V110"/><text class="t" x="175" y="22">R = 150 Ω</text><text class="t" x="80" y="100">5 V</text><text class="t" x="225" y="95">LED</text></svg>';
+function nz(v){return v.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\u066B\u066C,\u060C]/g,'.').replace(/\u2212/g,'-')}
+function g(i){return nz(document.getElementById(i).value)}
+function s(i,t){document.getElementById(i).textContent=t}
+function f(n){return (Math.round(n*1000)/1000).toString()}
+function bind(ids,fn){ids.forEach(function(i){var e=document.getElementById(i);e.addEventListener('input',function(){if(e.tagName==='INPUT'){var v=nz(e.value);if(v!==e.value)e.value=v}fn()})});fn()}
+function nav(cur){document.getElementById('nav').innerHTML='<a href="#dashboard" class="'+(cur==='dashboard'?'on':'')+'">الرئيسية</a>'+L.map(function(x){return '<a href="#'+x.id+'" class="'+(cur===x.id?'on':'')+'">'+x.t+'</a>'}).join('')}
+function route(){var id=(location.hash||'#dashboard').slice(1),app=document.getElementById('app'),les=L.filter(function(x){return x.id===id})[0];
+ if(!les){id='dashboard';nav(id);
+  app.innerHTML='<div class="hero"><div class="tag">أكاديمية المرحلة الأولى</div><h1>أهلاً بك في أكاديمية الكهرباء ⚡</h1><p class="mute">تعلّم الكهرباء والإلكترونيك والأنظمة الذكية بالعربي، مع المصطلحات العلمية بالإنكليزي: دروس مبسطة وحاسبات تفاعلية ومسائل واقعية محلولة.</p><p class="mute" style="font-size:13px;margin:0">إعداد وتصميم: <b style="color:var(--acc)">مهدي</b></p></div>'+
+  '<h2>المنهج الدراسي</h2>'+subj().map(function(s){return '<h2 class="tag" style="font-size:16px">'+s+'</h2><div class="grid">'+L.filter(function(x){return x.lv===s}).map(card).join('')+'</div>'}).join('');return}
+ nav(id);
+ app.innerHTML='<a class="back" href="#dashboard">← الرجوع للرئيسية</a><h1>'+les.ic+' '+les.t+'</h1>'+les.h()+probs(les);
+ les.init();
+ window.scrollTo(0,0)}
+function inp(i,l,v){return `<label>${l}<input id="${i}" type="text" inputmode="decimal" lang="en" dir="ltr" autocomplete="off" value="${v}"></label>`}
+function tl(t,c,r){return `<div class="card"><b>🧮 ${t}</b><div class="calc">${c}</div><div class="res" id="${r}"></div></div>`}
+var E=t=>`<span class="en">${t}</span>`;
+function mk(id,ic,t,lv,d,h,init,qs){return{id:id,ic:ic,t:t,lv:lv,d:d,h:h,init:init,q:{q:qs[0][0],o:qs[0][1],a:qs[0][2]},qs:qs.slice(1)}}
+function extra(l){if(!l.qs||!l.qs.length)return;var sc=0,dn={},c=document.createElement('div');
+ c.innerHTML='<h2>📝 أسئلة تدريبية</h2>'+l.qs.map((x,k)=>`<div class="card" style="margin:10px 0" id="x${k}"><b>${k+1}. ${x[0]}</b>`+x[1].map((o,i)=>`<button class="opt" data-k="${k}" data-i="${i}"><span dir="auto">${o}</span></button>`).join('')+'<div class="done"></div></div>').join('')+'<div class="big" id="xs"></div>';
+ document.getElementById('app').appendChild(c);
+ c.addEventListener('click',e=>{var b=e.target.closest('.opt');if(!b||dn[b.dataset.k])return;var k=+b.dataset.k,x=l.qs[k],ok=+b.dataset.i===x[2];dn[k]=1;b.classList.add(ok?'ok':'bad');if(ok)sc++;else c.querySelector('#x'+k+' [data-i="'+x[2]+'"]').classList.add('ok');var d=c.querySelector('#x'+k+' .done');d.style.color=ok?'var(--ok)':'var(--bad)';d.textContent=(ok?'✓ ':'✗ ')+(x[3]||'');c.querySelector('#xs').textContent='النتيجة: '+sc+' / '+l.qs.length})}
+var CC=[['Black','#000'],['Brown','#8b4513'],['Red','#e02020'],['Orange','#ff8800'],['Yellow','#ffdd00'],['Green','#10a010'],['Blue','#1040ff'],['Violet','#8020ff'],['Gray','#888'],['White','#fff']];
+var sel=(i,d)=>`<select id="${i}">`+CC.map((c,k)=>`<option value="${k}"${k==d?' selected':''}>${k} – ${c[0]}</option>`).join('')+'</select>';
+L[0].qs=[['وحدة قياس الـ Current هي:',['Volt','Ampere','Ohm','Watt'],1,'الـ Current يُقاس بالـ Ampere (A).'],['مصباح مقاومته 50 Ω موصول على 100 V، التيار يساوي:',['2 A','0.5 A','5000 A'],0,'I = V / R = 100 / 50 = 2 A'],['إذا تضاعفت الـ Resistance وبقي الـ Voltage ثابتاً فإن الـ Current:',['يتضاعف','ينقص للنصف','لا يتغير'],1,'I = V / R، فإذا صارت R ضعفين يصير I نصف القيمة.']];
+L[1].qs=[['مقاومتان 3 Ω و 6 Ω على Series، الـ Req تساوي:',['2 Ω','9 Ω','18 Ω'],1,'Req = 3 + 6 = 9 Ω'],['نفس المقاومتان على Parallel، الـ Req تساوي:',['2 Ω','9 Ω','4.5 Ω'],0,'(3×6)/(3+6) = 2 Ω'],['في دائرة Series أي كمية تبقى ثابتة؟',['Voltage','Current','Power'],1,'نفس الـ Current يمر بكل العناصر.']];
+L[2].qs=[['مدفأة 220 V تسحب 10 A، قدرتها:',['22 W','2200 W','230 W'],1,'P = V × I = 2200 W'],['قدرة 500 W لمدة 4 ساعات تعطي طاقة:',['2 kWh','125 kWh','0.5 kWh'],0,'0.5 kW × 4 h = 2 kWh']];
+L[3].qs=[['وظيفة الـ Resistor مع الـ LED:',['زيادة الإضاءة','تحديد الـ Current','رفع الـ Voltage'],1,'يحمي الـ LED من تيار زائد.'],['LED بمصدر 9 V و V(LED) = 2 V وتيار 20 mA، قيمة R:',['350 Ω','450 Ω','35 Ω'],0,'R = (9 − 2) / 0.02 = 350 Ω']];
+L.push(
+mk('kirchhoff','🔁','قوانين Kirchhoff','دوائر كهربائية نظري','KCL و KVL وتقسيم الـ Voltage والـ Current.',()=>`<p>قانونان لتحليل أي دائرة:</p><div class="formula">KCL: ΣI(in) = ΣI(out)</div><p>مجموع التيارات الداخلة لأي <span class="en">Node</span> يساوي مجموع الخارجة منه.</p><div class="formula">KVL: ΣV = 0</div><p>مجموع الـ <span class="en">Voltage</span> حول أي <span class="en">Loop</span> مغلقة يساوي صفر.</p>${svgSeries}<p>مثال: بطارية 12 V مع 4 Ω و 2 Ω: ‏I = 12/6 = 2 A، و V₁ = 8 V، و V₂ = 4 V (والمجموع 12 V).</p>`+tl('Current Divider',inp('ci',' I total (A)',6)+inp('c1','R₁ (Ω)',2)+inp('c2','R₂ (Ω)',4),'oc'),()=>bind(['ci','c1','c2'],()=>{var i=+g('ci'),a=+g('c1'),b=+g('c2');s('oc',a+b>0?'I₁ = '+f(i*b/(a+b))+' A   |   I₂ = '+f(i*a/(a+b))+' A':'-')}),
+[['KCL تنص أن مجموع التيارات الداخلة للـ Node:',['يساوي مجموع الخارجة','يساوي الـ Voltage','يساوي ضعف الخارجة'],0,'حفظ الشحنة: ما يدخل يخرج.'],['بطارية 12 V مع Series من 4 Ω و 2 Ω، الـ Current:',['2 A','6 A','8 A'],0,'I = 12 / (4+2) = 2 A'],['في نفس الدائرة، الـ Voltage على المقاومة 4 Ω:',['8 V','4 V','12 V'],0,'V = I × R = 2 × 4 = 8 V'],['KVL: مجموع الـ Voltage في حلقة مغلقة:',['صفر','يساوي I','يساوي R'],0,'ΣV = 0']]),
+mk('electronics','📟','الإلكترونيات','إلكترونيك نظري ومختبر','Diode و Transistor وألوان المقاومة و Voltage Divider.',()=>`<p>الـ ${E('Electronics')} هي استخدام عناصر تتحكم بالتيار بدقة:</p><table><tr><th>العنصر</th><th>الوظيفة</th></tr><tr><td class="en">Diode</td><td>يمرر التيار باتجاه واحد (≈ 0.7 V للسيليكون)</td></tr><tr><td class="en">Capacitor</td><td>يخزن شحنة كهربائية</td></tr><tr><td class="en">Transistor</td><td>يعمل كـ Switch أو Amplifier</td></tr></table><div class="formula">Vout = Vin × R₂ / (R₁ + R₂)</div>`+
+ `<div class="card"><b>🧮 Resistor Color Code</b><svg class="ckt" viewBox="0 0 300 80" id="rs"></svg><div class="calc"><label>Band 1${sel('b1',1)}</label><label>Band 2${sel('b2',0)}</label><label>Multiplier<select id="b3">`+[0,1,2,3,4,5,6].map(k=>`<option value="${k}"${k==2?' selected':''}>×10^${k}</option>`).join('')+`</select></label><label>Tolerance<select id="b4"><option value="0">Gold ±5%</option><option value="1">Silver ±10%</option></select></label></div><div class="res" id="rr"></div></div>`+
+ tl('Voltage Divider',inp('d1','Vin (V)',12)+inp('d2','R₁ (Ω)',1000)+inp('d3','R₂ (Ω)',2000),'od'),
+ ()=>{bind(['b1','b2','b3','b4'],()=>{var a=+g('b1'),b=+g('b2'),m=+g('b3'),t=+g('b4'),v=(a*10+b)*Math.pow(10,m),col=[CC[a][1],CC[b][1],CC[m][1],t?'#ccc':'#d4af37'];document.getElementById('rs').innerHTML='<path class="w" d="M10 40H60M240 40H290"/><rect x="60" y="15" width="180" height="50" rx="20" fill="#d9b88f" stroke="#888"/>'+col.map((c,k)=>'<rect x="'+(90+k*35+(k==3?25:0))+'" y="15" width="14" height="50" fill="'+c+'" stroke="#555"/>').join('');s('rr',(v>=1e6?v/1e6+' MΩ':v>=1e3?v/1e3+' kΩ':v+' Ω')+' ±'+(t?10:5)+'%')});
+  bind(['d1','d2','d3'],()=>{var a=+g('d2'),b=+g('d3');s('od',a+b>0?'Vout = '+f(g('d1')*b/(a+b))+' V':'-')})},
+[['شريط ألوان Brown-Black-Red، قيمة المقاومة:',['1 kΩ','10 Ω','102 Ω'],0,'1 و 0 ثم ×10² = 1000 Ω = 1 kΩ'],['Vin = 12 V و R₁ = R₂ على Voltage Divider، الـ Vout:',['6 V','12 V','3 V'],0,'المقاومتان متساويتان فالنصف: 6 V'],['الـ Diode يسمح بمرور التيار:',['باتجاه واحد','باتجاهين','لا يسمح'],0,'خاصية الـ Forward Bias.'],['الـ Transistor يستخدم كـ:',['Switch أو Amplifier','Battery','Fuse'],0,'وهو أساس كل الدوائر الرقمية.']]),
+mk('math','📐','الرياضيات للمهندس','رياضيات نظري وتتوريل','حل المعادلات الآنية والأعداد المركبة.',()=>`<p>تُستخدم المعادلات الآنية لتحليل الدوائر (<span class="en">Mesh Analysis</span>)، والأعداد المركبة للتيار المتناوب (<span class="en">AC</span>).</p><div class="formula">j² = −1 &nbsp;|&nbsp; |Z| = √(a² + b²)</div>`+tl('System Solver: a·x + b·y = e , c·x + d·y = f',inp('m1','a',1)+inp('m2','b',1)+inp('m3','e',5)+inp('m4','c',1)+inp('m5','d',-1)+inp('m6','f',1),'om')+tl('Complex Number: Z = a + jb',inp('z1','a',3)+inp('z2','b',4),'oz'),
+ ()=>{bind(['m1','m2','m3','m4','m5','m6'],()=>{var a=+g('m1'),b=+g('m2'),e=+g('m3'),c=+g('m4'),d=+g('m5'),h=+g('m6'),D=a*d-b*c;s('om',D?'x = '+f((e*d-b*h)/D)+'   |   y = '+f((a*h-e*c)/D):'No unique solution')});bind(['z1','z2'],()=>{var a=+g('z1'),b=+g('z2');s('oz','|Z| = '+f(Math.hypot(a,b))+'   |   θ = '+f(Math.atan2(b,a)*180/Math.PI)+'°')})},
+[['حل x + y = 5 و x − y = 1، قيمة x:',['3','2','4'],0,'بالجمع: 2x = 6 إذن x = 3'],['|3 + j4| تساوي:',['5','7','25'],0,'√(9 + 16) = 5'],['قيمة j²:',['−1','1','j'],0,'تعريف الوحدة التخيلية.'],['مشتقة الدالة 3x²:',['6x','3x','x³'],0,'d/dx (3x²) = 6x']]),
+mk('mechanics','⚙️','الميكانيك الهندسي','ميكانيك هندسي','القوى ومركباتها والعزم.',()=>`<p>القوة (<span class="en">Force</span>) كمية متجهة لها مقدار واتجاه، وتُحلل إلى مركبتين:</p><div class="formula">Fx = F·cos θ &nbsp;|&nbsp; Fy = F·sin θ</div><div class="formula">Moment M = F × d</div>`+tl('Force Components',inp('f1','F (N)',100)+inp('f2','θ (deg)',30)+inp('f3','d (m)',2),'of'),()=>bind(['f1','f2','f3'],()=>{var F=+g('f1'),t=+g('f2')*Math.PI/180;s('of','Fx = '+f(F*Math.cos(t))+' N   |   Fy = '+f(F*Math.sin(t))+' N   |   M = '+f(F*g('f3'))+' N·m')}),
+[['قوة 100 N بزاوية 30° مع الأفقي، Fx تقريباً:',['86.6 N','50 N','100 N'],0,'100 × cos 30° = 86.6 N'],['وللقوة نفسها، Fy تقريباً:',['50 N','86.6 N','0 N'],0,'100 × sin 30° = 50 N'],['Moment = Force ×',['Perpendicular distance','Time','Voltage'],0,'M = F × d'],['وحدة الـ Force:',['Newton','Joule','Pascal'],0,'N = kg·m/s²']]),
+mk('workshop','🛠️','الورش الكهربائية','ورش كهربائية','السلامة وألوان الأسلاك واختيار القاطع.',()=>`<h2>قواعد السلامة (<span class="en">Safety</span>)</h2><ul><li>افصل الكهرباء وطبّق <span class="en">Lockout</span> قبل أي عمل.</li><li>افحص الدائرة بجهاز <span class="en">Multimeter</span> قبل لمسها.</li><li>لا تعمل بيد رطبة أو على أرض مبللة.</li></ul><table><tr><th>السلك</th><th>اللون (IEC)</th></tr><tr><td class="en">Live</td><td class="en">Brown</td></tr><tr><td class="en">Neutral</td><td class="en">Blue</td></tr><tr><td class="en">Earth</td><td class="en">Green/Yellow</td></tr></table><div class="formula">I = P / V &nbsp; → &nbsp; Breaker ≥ 1.25 × I</div>`+tl('Breaker Selector',inp('p1','P (W)',2300)+inp('p2','V (Volt)',230),'ob'),()=>bind(['p1','p2'],()=>{var i=g('p1')/g('p2'),n=1.25*i,st=[6,10,16,20,25,32,40,50,63],r=st.find(x=>x>=n);s('ob',isFinite(i)?'I = '+f(i)+' A   |   Breaker: '+(r||'> 63')+' A':'-')}),
+[['اللون القياسي (IEC) لسلك الـ Earth:',['Green/Yellow','Red','Blue'],0,'أخضر مع أصفر.'],['قبل صيانة أي دائرة يجب:',['فصل الكهرباء Lockout','لمسها بسرعة','رفع الـ Voltage'],0,'السلامة أولاً.'],['جهاز 2300 W على 230 V يسحب:',['10 A','100 A','2 A'],0,'I = 2300 / 230 = 10 A'],['جهاز قياس التيار هو:',['Ammeter','Voltmeter','Ohmmeter'],0,'يوصل على Series.']]),
+mk('english','🔤','Technical English','لغة إنكليزية','مصطلحات هندسية بنظام Flashcards.',()=>`<p>اضغط على البطاقة لتعرف المعنى بالعربي:</p><div class="card" id="fc" style="text-align:center;cursor:pointer;font-size:26px;min-height:110px;display:flex;align-items:center;justify-content:center"></div><button class="opt" id="nx">التالي ▶</button><div class="mute" id="fn" style="text-align:center"></div>`,()=>{var T=[['Voltage','فرق الجهد'],['Current','التيار'],['Resistor','مقاومة'],['Capacitor','مكثف'],['Inductor','ملف'],['Diode','ثنائي'],['Circuit Breaker','قاطع دائرة'],['Short Circuit','دائرة قصر'],['Open Circuit','دائرة مفتوحة'],['Ground','أرضي']],i=0,fl=0,d=()=>{document.getElementById('fc').innerHTML=fl?'<span>'+T[i][1]+'</span>':'<span class="en">'+T[i][0]+'</span>';s('fn',(i+1)+' / '+T.length)};d();document.getElementById('fc').onclick=()=>{fl=!fl;d()};document.getElementById('nx').onclick=()=>{i=(i+1)%T.length;fl=0;d()}},
+[['ما معنى Capacitor بالعربي؟',['مكثف','ملف','مقاومة'],0,'المكثف يخزن الشحنة.'],['Short Circuit تعني:',['دائرة قصر','دائرة مفتوحة','دائرة توالي'],0,'مسار بمقاومة صغيرة جداً وتيار خطير.'],['Open Circuit تعني:',['دائرة مفتوحة','دائرة مغلقة','دائرة قصر'],0,'لا يمر تيار.']])
+);
+function lz(id,ic,t,lv,d,h,p,init){return{id:id,ic:ic,t:t,lv:lv,d:d,h:h,p:p,init:init}}
+function probs(l){return l.p&&l.p.length?'<h2>📘 مسائل واقعية محلولة</h2>'+l.p.map((x,k)=>'<details class="card" style="margin:8px 0"><summary><b>'+(k+1)+'. '+x[0]+'</b></summary><p dir="auto" style="color:var(--ok)">'+x[1]+'</p></details>').join(''):''}
+function card(x){return '<a class="card course" href="#'+x.id+'"><div style="font-size:30px">'+x.ic+'</div><b>'+x.t+'</b><p class="mute" style="font-size:14px">'+x.d+'</p></a>'}
+function subj(){var r=[];L.forEach(x=>{if(r.indexOf(x.lv)<0)r.push(x.lv)});return r}
+L[0].lv=L[1].lv=L[2].lv='دوائر كهربائية نظري';L[3].lv='الأنظمة الذكية';
+L.forEach(l=>{if(!l.p){var a=[];if(l.q)a.push([l.q.q,l.q.o[l.q.a]]);(l.qs||[]).forEach(x=>a.push([x[0],x[1][x[2]]+' — '+(x[3]||'')]));l.p=a}});
+var svgOp='<svg class="ckt" viewBox="0 0 320 160"><path class="w" d="M150 40V120L240 80ZM20 60H40M90 60H150M150 100H128V118M118 118H138M122 124H134M240 80H300M265 80V20H190M140 20H120V60"/>'+rz(40,60)+rz(140,20)+'<circle class="d" cx="120" cy="60" r="3"/><circle class="d" cx="265" cy="80" r="3"/><text class="t" x="65" y="46">Rin</text><text class="t" x="165" y="12">Rf</text><text class="a" x="10" y="55">Vin</text><text class="a" x="305" y="75">Vout</text><text class="a" x="140" y="66">−</text><text class="a" x="140" y="106">+</text></svg>';
+var T=(t,i,r)=>tl(t,i,r),I=inp;
+L.push(
+lz('mesh','🕸️','تحليل Mesh','دوائر كهربائية نظري','حلقتان تتشاركان مقاومة.',()=>`<p>طريقة <span class="en">Mesh Analysis</span> تطبق KVL على كل حلقة مغلقة، فنحصل على معادلات آنية:</p><div class="formula">(R₁+R₃)I₁ − R₃I₂ = V₁<br>−R₃I₁ + (R₂+R₃)I₂ = −V₂</div><p>نحلها بطريقة <span class="en">Cramer</span> (راجع درس الرياضيات).</p>`+T('Mesh Solver',I('s1','V₁',12)+I('s2','V₂',6)+I('s3','R₁',2)+I('s4','R₂',3)+I('s5','R₃',6),'os'),[['V₁=12 V و V₂=6 V و R₁=2 Ω و R₂=3 Ω و R₃=6 Ω. جد I₁ و I₂.','8I₁ − 6I₂ = 12 و −6I₁ + 9I₂ = −6، المحدد D = 72 − 36 = 36، إذن I₁ = 2 A و I₂ ≈ 0.667 A.']],()=>bind(['s1','s2','s3','s4','s5'],()=>{var v1=+g('s1'),v2=+g('s2'),a=+g('s3')+ +g('s5'),b=-g('s5'),d=+g('s4')+ +g('s5'),D=a*d-b*b;s('os',D?'I₁ = '+f((v1*d-b*-v2)/D)+' A   |   I₂ = '+f((a*-v2-v1*b)/D)+' A':'-')})),
+lz('rc','⏱️','المكثف ودائرة RC','دوائر كهربائية نظري','Time Constant وشحن المكثف.',()=>`<p>المكثف (<span class="en">Capacitor</span>) يخزن شحنة، وسعته بالـ <span class="en">Farad (F)</span>.</p><div class="formula">τ = R × C &nbsp;|&nbsp; Vc(t) = Vs(1 − e^(−t/τ))</div><p>يمتلئ المكثف تقريباً بعد <span class="en">5τ</span>.</p>`+T('RC Charging',I('c1','R (Ω)',10000)+I('c2','C (µF)',100)+I('c3','Vs (V)',12)+I('c4','t (s)',1),'orc'),[['R = 10 kΩ و C = 100 µF. جد τ، وبعد كم زمن يمتلئ المكثف؟','τ = 10000 × 100×10⁻⁶ = 1 s، والامتلاء تقريباً بعد 5τ = 5 s.'],['بنفس الدائرة ومصدر 12 V، جهد المكثف بعد 1 s؟','Vc = 12(1 − e⁻¹) ≈ 7.58 V']],()=>bind(['c1','c2','c3','c4'],()=>{var tau=g('c1')*g('c2')*1e-6;s('orc',tau>0?'τ = '+f(tau)+' s   |   Vc = '+f(g('c3')*(1-Math.exp(-g('c4')/tau)))+' V':'-')})),
+lz('ac','〰️','التيار المتناوب AC','دوائر كهربائية نظري','Frequency و RMS والزمن الدوري.',()=>`<p>شبكة الكهرباء <span class="en">AC</span> موجة جيبية:</p><div class="formula">V<sub>rms</sub> = V<sub>m</sub>/√2 &nbsp;|&nbsp; T = 1/f &nbsp;|&nbsp; ω = 2πf</div><p>الـ <span class="en">RMS</span> هي القيمة المكافئة للـ <span class="en">DC</span> بنفس التسخين.</p>`+T('AC Wave',I('a1','Vm (V)',311)+I('a2','f (Hz)',50),'oa'),[['جهد الشبكة 220 V rms، ما قيمة الذروة Vm؟','Vm = 220 × √2 ≈ 311 V'],['التردد 50 Hz، ما الزمن الدوري؟','T = 1/50 = 0.02 s = 20 ms']],()=>bind(['a1','a2'],()=>{var fr=+g('a2');s('oa',fr>0?'Vrms = '+f(g('a1')/Math.SQRT2)+' V   |   T = '+f(1000/fr)+' ms   |   ω = '+f(2*Math.PI*fr)+' rad/s':'-')})),
+lz('bjt','🔀','الترانزستور BJT','إلكترونيك نظري ومختبر','استخدام الترانزستور كـ Switch.',()=>`<p>الـ <span class="en">BJT</span> يتحكم بتيار كبير <span class="en">I<sub>C</sub></span> بواسطة تيار صغير <span class="en">I<sub>B</sub></span>:</p><div class="formula">I<sub>C</sub> = β × I<sub>B</sub> &nbsp;|&nbsp; R<sub>B</sub> = (V<sub>in</sub> − 0.7)/I<sub>B</sub></div>`+T('Transistor Switch',I('t1','Ic (mA)',50)+I('t2','β',100)+I('t3','Vin (V)',5),'ot'),[['ترانزستور β=100 يشغل Relay يسحب 50 mA من إشارة 5 V. جد R<sub>B</sub>.','I<sub>B</sub> = 50/100 = 0.5 mA، و R<sub>B</sub> = (5 − 0.7)/0.5 mA = 8.6 kΩ. عملياً نستخدم قيمة أصغر (مثل 4.7 kΩ) لضمان الـ Saturation.']],()=>bind(['t1','t2','t3'],()=>{var ib=g('t1')/g('t2');s('ot',ib>0?'Ib = '+f(ib)+' mA   |   Rb = '+f((g('t3')-0.7)/ib)+' kΩ':'-')})),
+lz('opamp','🔺','المضخم العملياتي Op-Amp','إلكترونيك نظري ومختبر','Inverting و Non-inverting Amplifier.',()=>`<p>الـ <span class="en">Op-Amp</span> يضخم فرق الجهد بين مدخليه:</p>${svgOp}<div class="formula">Inverting: Av = −Rf/Rin &nbsp;|&nbsp; Non-inv: Av = 1 + Rf/Rin</div>`+T('Op-Amp Gain',I('o1','Rin (Ω)',1000)+I('o2','Rf (Ω)',10000)+I('o3','Vin (V)',0.5),'oo'),[['Rin=1 kΩ و Rf=10 kΩ و Vin=0.5 V (Inverting). جد Vout.','Av = −10، إذن Vout = −5 V.'],['Non-inverting بـ Rf=9 kΩ و R=1 kΩ، ما الـ Gain؟','Av = 1 + 9/1 = 10']],()=>bind(['o1','o2','o3'],()=>{var r=g('o2')/g('o1');s('oo',isFinite(r)?'Inverting: '+f(-r)+' → Vout = '+f(-r*g('o3'))+' V   |   Non-inv Gain = '+f(1+r):'-')})),
+lz('calculus','∫','التفاضل والتكامل','رياضيات نظري وتتوريل','مشتقة القوى وتطبيقاتها بالكهرباء والحركة.',()=>`<p>المشتقة تقيس معدل التغير:</p><div class="formula">d/dx (a·xⁿ) = a·n·xⁿ⁻¹ &nbsp;|&nbsp; ∫xⁿ dx = xⁿ⁺¹/(n+1)</div><p>أمثلة: التيار <span class="en">i = dq/dt</span> والسرعة <span class="en">v = dx/dt</span>.</p>`+T('Derivative: f(x) = a·xⁿ',I('k1','a',3)+I('k2','n',2)+I('k3','x',2),'ok'),[['سرعة سيارة v(t) = 3t² (m/s). جد التسارع عند t=2 s.','a = dv/dt = 6t = 12 m/s²'],['شحنة تمر بموصل q(t) = 2t³ كولوم. جد التيار عند t=1 s.','i = dq/dt = 6t² = 6 A']],()=>bind(['k1','k2','k3'],()=>{var a=+g('k1'),n=+g('k2'),x=+g('k3');s('ok',"f'(x) = "+f(a*n)+'·x^'+f(n-1)+' = '+f(a*n*Math.pow(x,n-1)))})),
+lz('statics','⚖️','الاتزان Statics','ميكانيك هندسي','ردود الأفعال على عارضة.',()=>`<p>الجسم بحالة اتزان (<span class="en">Equilibrium</span>) عندما:</p><div class="formula">ΣF = 0 &nbsp;|&nbsp; ΣM = 0</div><p>لعارضة طولها L عليها حمل P على بعد a من الداعم A: <span class="en">R<sub>B</sub> = P·a/L</span> و <span class="en">R<sub>A</sub> = P − R<sub>B</sub></span>.</p>`+T('Beam Reactions',I('e1','L (m)',6)+I('e2','P (N)',1200)+I('e3','a (m)',2),'oe'),[['عارضة 6 m عليها حمل 1200 N على بعد 2 m من A. جد ردود الأفعال.','R<sub>B</sub> = 1200 × 2 / 6 = 400 N، و R<sub>A</sub> = 1200 − 400 = 800 N.'],['قوة 50 N على ذراع 0.3 m، ما العزم؟','M = 50 × 0.3 = 15 N·m']],()=>bind(['e1','e2','e3'],()=>{var rb=g('e2')*g('e3')/g('e1');s('oe',isFinite(rb)?'RB = '+f(rb)+' N   |   RA = '+f(g('e2')-rb)+' N':'-')})),
+lz('work','🏗️','الشغل والقدرة','ميكانيك هندسي','Work و Power والكفاءة.',()=>`<p>الشغل (<span class="en">Work</span>) يتم عندما تتحرك القوة:</p><div class="formula">W = F·d·cos θ &nbsp;|&nbsp; P = W/t</div><p>للرفع: <span class="en">W = m·g·h</span> مع g = 9.81 m/s².</p>`+T('Work & Power',I('w1','F (N)',4905)+I('w2','d (m)',10)+I('w3','θ (deg)',0)+I('w4','t (s)',20),'ow'),[['رافعة ترفع 500 kg إلى ارتفاع 10 m خلال 20 s. ما القدرة؟','W = 500 × 9.81 × 10 = 49,050 J، P = 49,050/20 ≈ 2,452 W ≈ 2.45 kW.'],['محرك 2 kW يعمل 3 ساعات، ما الطاقة؟','E = 2 × 3 = 6 kWh']],()=>bind(['w1','w2','w3','w4'],()=>{var W=g('w1')*g('w2')*Math.cos(g('w3')*Math.PI/180);s('ow','W = '+f(W)+' J   |   P = '+f(W/g('w4'))+' W')})),
+lz('wiring','🔧','التمديدات وفرق الجهد','ورش كهربائية','اختيار الكابل وحساب Voltage Drop.',()=>`<p>الكابل الطويل يسبب هبوط جهد (<span class="en">Voltage Drop</span>) لأن للنحاس مقاومة:</p><div class="formula">ΔV = 2·ρ·L·I / A &nbsp; (ρ = 0.0175 Ω·mm²/m)</div><p>القاعدة العملية: يجب أن يبقى الهبوط أقل من حوالي <span class="en">3%</span>.</p>`+T('Cable Voltage Drop',I('l1','I (A)',20)+I('l2','L (m)',30)+I('l3','A (mm²)',4)+I('l4','V (Volt)',220),'ol'),[['حمل 20 A على كابل نحاس 4 mm² طوله 30 m. ما فرق الجهد؟','ΔV = 2 × 0.0175 × 30 × 20 / 4 = 5.25 V ≈ 2.4% من 220 V، مقبول.'],['مكيف 2.4 kW على 220 V، ما القاطع المناسب؟','I = 2400/220 ≈ 10.9 A، ×1.25 = 13.6 A، فنختار قاطع 16 A.']],()=>bind(['l1','l2','l3','l4'],()=>{var dv=2*0.0175*g('l2')*g('l1')/g('l3');s('ol',isFinite(dv)?'ΔV = '+f(dv)+' V   |   '+f(dv/g('l4')*100)+' %':'-')}))
+);
+function fx(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){var v=t.nodeValue.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776});if(v!==t.nodeValue)t.nodeValue=v}}
+var ap=document.getElementById('app');new MutationObserver(function(){fx(ap)}).observe(ap,{childList:true,subtree:true,characterData:true});
+window.addEventListener('hashchange',route);route();fx(document.body);
+</script>
+<script type="module">
+const EA=window.EA,$=s=>document.querySelector(s),U=EA.config;
+if(!U.apiKey||/^PASTE/.test(U.apiKey)){console.warn('Firebase not configured: login is disabled')}else{
+const fb='https://www.gstatic.com/firebasejs/10.12.2/';
+const [{initializeApp},A,F]=await Promise.all([import(fb+'firebase-app.js'),import(fb+'firebase-auth.js'),import(fb+'firebase-firestore.js')]);
+const app=initializeApp(U),auth=A.getAuth(app),db=F.getFirestore(app);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isAdmin=u=>u&&u.email&&u.email.toLowerCase()===EA.admin.toLowerCase();
+const ERR={'auth/invalid-credential':'الإيميل أو كلمة السر غير صحيحة','auth/email-already-in-use':'هذا الإيميل مسجل مسبقاً','auth/weak-password':'كلمة السر ضعيفة (6 أحرف على الأقل)','auth/invalid-email':'صيغة الإيميل غير صحيحة','auth/popup-closed-by-user':'تم إغلاق نافذة Google'};
+let mode='in',user=null;
+const ov=document.createElement('div');ov.id='gate';
+ov.innerHTML='<div class="card gbox"><div class="logo" style="font-size:24px;text-align:center">⚡ Electro Academy</div><p class="mute" style="text-align:center;margin:0">سجّل دخولك للوصول إلى الدروس</p><div class="gtabs"><a data-m="in" class="on">دخول</a><a data-m="up">حساب جديد</a></div><input id="gn" placeholder="الاسم الكامل" hidden><input id="ge" type="email" dir="ltr" lang="en" placeholder="Email"><input id="gp" type="password" dir="ltr" lang="en" placeholder="Password"><button class="btn" id="gb">دخول</button><button class="btn ghost" id="gg">الدخول بحساب Google</button><div id="gm" style="color:var(--bad);font-size:14px;min-height:20px"></div></div>';
+document.body.appendChild(ov);
+const uc=document.createElement('div');uc.id='uc';uc.hidden=true;$('header').appendChild(uc);
+const msg=t=>{$('#gm').textContent=t};
+ov.querySelectorAll('[data-m]').forEach(a=>a.onclick=()=>{mode=a.dataset.m;ov.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===a));$('#gn').hidden=mode==='in';$('#gb').textContent=mode==='in'?'دخول':'إنشاء الحساب';msg('')});
+$('#gb').onclick=async()=>{const e=$('#ge').value.trim(),p=$('#gp').value;msg('');try{if(mode==='up'){const n=$('#gn').value.trim();if(!n)return msg('اكتب اسمك الكامل');const c=await A.createUserWithEmailAndPassword(auth,e,p);await A.updateProfile(c.user,{displayName:n});await F.setDoc(F.doc(db,'users',c.user.uid),{name:n},{merge:true})}else await A.signInWithEmailAndPassword(auth,e,p)}catch(x){msg(ERR[x.code]||'حدث خطأ، حاول مرة ثانية')}};
+$('#gg').onclick=async()=>{try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(x){msg(ERR[x.code]||'تعذر الدخول بحساب Google')}};
+function track(){const id=location.hash.slice(1);if(!user||!id||id==='dashboard')return;F.updateDoc(F.doc(db,'users',user.uid),{['lessons.'+id]:F.increment(1),lastLesson:id,lastSeen:F.serverTimestamp()}).catch(()=>{})}
+function go(){if(!user)return;if(location.hash==='#admin'){if(isAdmin(user))admin();return}track()}
+async function admin(){const ap=$('#app');ap.innerHTML='<h1>👑 لوحة المدير</h1><p class="mute">جاري التحميل…</p>';
+try{const s=await F.getDocs(F.query(F.collection(db,'users'),F.orderBy('lastSeen','desc')));
+const R=s.docs.map(d=>d.data()),now=Date.now(),dt=t=>t&&t.toDate?t.toDate():null;
+const act=R.filter(r=>dt(r.lastSeen)&&now-dt(r.lastSeen)<864e5).length,views=R.reduce((a,r)=>a+Object.values(r.lessons||{}).reduce((x,y)=>x+y,0),0);
+const top=r=>{const k=Object.keys(r.lessons||{}).sort((a,b)=>r.lessons[b]-r.lessons[a])[0],l=window.L.filter(x=>x.id===k)[0];return l?l.t:'-'};
+const fm=t=>{const d=dt(t);return d?d.toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'}):'-'};
+ap.innerHTML='<h1>👑 لوحة المدير</h1><div class="stats"><div class="card"><div class="mute">الطلاب المسجلون</div><div class="big">'+R.length+'</div></div><div class="card"><div class="mute">نشطون آخر 24 ساعة</div><div class="big">'+act+'</div></div><div class="card"><div class="mute">مشاهدات الدروس</div><div class="big">'+views+'</div></div></div><button class="btn sm" id="csv">⬇ تصدير CSV</button><div style="overflow-x:auto;margin-top:12px"><table><tr><th>#</th><th>الاسم</th><th>الإيميل</th><th>الزيارات</th><th>آخر دخول</th><th>دروس مفتوحة</th><th>الأكثر مشاهدة</th></tr>'+R.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td dir="ltr">'+esc(r.email)+'</td><td>'+(r.visits||0)+'</td><td>'+fm(r.lastSeen)+'</td><td>'+Object.keys(r.lessons||{}).length+'</td><td>'+esc(top(r))+'</td></tr>').join('')+'</table></div>';
+$('#csv').onclick=()=>{const c='Name,Email,Visits,LastSeen\n'+R.map(r=>[r.name,r.email,r.visits||0,fm(r.lastSeen)].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='students.csv';a.click()};
+}catch(e){ap.innerHTML='<h1>🚫</h1><p>تعذر تحميل البيانات. تأكد من قواعد Firestore ومن دخولك بحساب Google الخاص بالمدير.</p>'}}
+window.addEventListener('hashchange',go);
+A.onAuthStateChanged(auth,async u=>{user=u;ov.hidden=!!u;if(!u){uc.hidden=true;return}
+try{await F.setDoc(F.doc(db,'users',u.uid),Object.assign({name:u.displayName||'',email:u.email,lastLogin:F.serverTimestamp(),lastSeen:F.serverTimestamp(),visits:F.increment(1)},u.metadata.creationTime===u.metadata.lastSignInTime?{createdAt:F.serverTimestamp()}:{}),{merge:true})}catch(e){console.warn(e)}
+uc.hidden=false;uc.innerHTML=(isAdmin(u)?'<a class="btn sm" href="#admin">👑 لوحة المدير</a>':'')+'<span class="mute" style="font-size:13px">'+esc(u.displayName||u.email)+'</span><button class="btn ghost sm" id="lo">خروج</button>';
+$('#lo').onclick=()=>A.signOut(auth);go()});
+}
+</script>
+<script>(function(){var b=window.EA&&EA.bot;if(!b||/^YOUR/.test(b))return;var a=document.createElement("a");a.href="https://t.me/"+b;a.target="_blank";a.rel="noopener";a.className="btn tg";a.textContent="💬 بوت تلغرام";document.body.appendChild(a)})();</script></body>
+</html>
