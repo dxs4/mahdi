@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدوّنتي</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f4;--card:#fff;--tx:#1d1b18;--mu:#6b665e;--ac:#a8741a;--bd:#e6e0d4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--card:#211f25;--tx:#f1ede6;--mu:#a29c91;--ac:#d9a84a;--bd:#34313a}}
+:root[data-theme="dark"]{--bg:#17161a;--card:#211f25;--tx:#f1ede6;--mu:#a29c91;--ac:#d9a84a;--bd:#34313a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:18px}
+header{padding:36px 20px 20px;text-align:center;border-bottom:1px solid var(--bd)}
+header h1{margin:0;font-size:32px;color:var(--ac)}
+header p{margin:6px 0 0;color:var(--mu);font-size:16px}
+main{max-width:720px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-bottom:14px;cursor:pointer}
+.card h2{margin:0 0 4px;font-size:21px}
+.meta{color:var(--mu);font-size:14px}
+.card p{margin:8px 0 0;color:var(--mu);font-size:16px}
+button{font:inherit;font-size:16px;border:0;border-radius:10px;padding:8px 18px;background:var(--ac);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+button.danger{background:transparent;color:#c0392b;border:1px solid #c0392b}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);margin-bottom:10px}
+textarea{min-height:240px;resize:vertical}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.empty{text-align:center;color:var(--mu);padding:40px 0}
+article h2{font-size:28px;margin:0 0 4px}
+article p{margin:0 0 14px}
+</style>
+</head>
+<body>
+<header><h1>مدوّنتي</h1><p>مقالات وأفكار</p></header>
+<main id="app"></main>
+<script>
+/* أضف مقالاتك هنا. كل مقال بين { } وبعده فارزة. الأحدث أولاً.
+   لفصل الفقرات اكتب \n\n بين الفقرة والتي بعدها. */
+var ARTICLES=[
+  {
+    title:"مقالي الأول",
+    date:"2026-10-11",
+    body:"هذا مقال تجريبي. احذفه واكتب مقالك مكانه.\n\nهذه فقرة ثانية."
+  }
+];
+
+var app=document.getElementById("app"),cur=null;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmt(d){try{return new Date(d).toLocaleDateString("ar-IQ",{year:"numeric",month:"long",day:"numeric"})}catch(e){return""}}
+function render(){
+  app.textContent="";
+  if(cur!==null){
+    var a=ARTICLES[cur];
+    var bar=el("div","bar");var back=el("button","ghost","← رجوع");
+    back.onclick=function(){cur=null;render()};bar.appendChild(back);app.appendChild(bar);
+    var ar=el("article");
+    ar.appendChild(el("h2",null,a.title));
+    ar.appendChild(el("div","meta",fmt(a.date)));
+    ar.appendChild(el("div",null,"")).style.height="12px";
+    a.body.split(/\n+/).forEach(function(p){if(p.trim())ar.appendChild(el("p",null,p))});
+    app.appendChild(ar);return;
+  }
+  if(!ARTICLES.length){app.appendChild(el("div","empty","ما كو مقالات حالياً."));return}
+  ARTICLES.forEach(function(a,i){
+    var c=el("div","card");
+    c.appendChild(el("h2",null,a.title));
+    c.appendChild(el("div","meta",fmt(a.date)));
+    c.appendChild(el("p",null,a.body.slice(0,140)+(a.body.length>140?"...":"")));
+    c.onclick=function(){cur=i;render();window.scrollTo(0,0)};
+    app.appendChild(c);
+  });
+}
+render();
+</script>
+</body>
+</html>
